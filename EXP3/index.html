@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Simple Web Page</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <style>
+        /* Basic styling */
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        #my-box {
+            width: 200px;
+            height: 100px;
+            border: 2px solid black;
+            margin: 10px 0;
+        }
+        .text-style {
+            font-weight: bold;
+        }
+        #moving-text {
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="main-title">Welcome to my Javascript Page</h1>
+    
+    <p class="description">This is the first paragraph.</p>
+    <p class="description">This is the second paragraph.</p>
+
+    <div id="container">
+        <p id="moving-text">I can move and change color!</p>
+    </div>
+
+    <img id="my-image" src="https://via.placeholder.com/150/0000FF" width="150"><br>
+    <button onclick="changeImage()">Change Image Source</button>
+
+    <hr>
+
+    <div id="node-area">
+        <p id="remove-me">Delete this line by clicking the button below.</p>
+    </div>
+    <button onclick="addNewText()">Add Text Node</button>
+    <button onclick="deleteTheNode()">Delete Node</button>
+
+    <hr>
+
+    <h3>jQuery Section</h3>
+    <button id="jq-btn">Click to change my text</button>
+    <br><br>
+    
+    <form id="my-form">
+        Name: <input type="text" id="username" name="user">
+        <button type="button" id="form-submit">Submit with jQuery</button>
+    </form>
+    <p id="form-result"></p>
+
+    <script>
+        // 1. Using getElementById and innerHTML
+        document.getElementById("main-title").innerHTML = "DOM Manipulation is Cool!";
+
+        // 2. Using getElementsByClassName to change color
+        var paras = document.getElementsByClassName("description");
+        paras[0].style.color = "blue";
+
+        // 3. Using getElementsByTagName
+        var allButtons = document.getElementsByTagName("button");
+        // Just showing we can access them
+
+        // 4. Change CSS properties (Color and Position)
+        var moveMe = document.getElementById("moving-text");
+        moveMe.style.color = "red";
+        moveMe.style.left = "50px";
+
+        // 5. Change image source on click
+        function changeImage() {
+            var img = document.getElementById("my-image");
+            img.src = "https://via.placeholder.com/150/FF0000";
+        }
+
+        // 6. Add a text node and attach to parent
+        function addNewText() {
+            var newPara = document.createElement("p");
+            var textContent = document.createTextNode("This is a newly added text node!");
+            newPara.appendChild(textContent);
+            document.getElementById("node-area").appendChild(newPara);
+        }
+
+        // 7. Delete a node
+        function deleteTheNode() {
+            var item = document.getElementById("remove-me");
+            if(item) {
+                item.parentNode.removeChild(item);
+            }
+        }
+
+        // --- jQuery Operations ---
+        $(document).ready(function() {
+            
+            // A. Change button text using jQuery
+            $("#jq-btn").click(function() {
+                $(this).text("Text Changed via jQuery!");
+            });
+
+            // B. Set background-image using jQuery CSS
+            // Applying it to the body or a specific div
+            $("body").css("background-image", "url('https://www.transparenttextures.com/patterns/cubes.png')");
+
+            // C. Access HTML form data using jQuery
+            $("#form-submit").click(function() {
+                var val = $("#username").val();
+                $("#form-result").text("Form Data: " + val);
+            });
+
+            // D. Add attribute using jQuery
+            // Adding a 'title' attribute to the image
+            $("#my-image").attr("title", "This image was modified by jQuery");
+        });
+    </script>
+</body>
+</html>
